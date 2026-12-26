@@ -1,0 +1,15 @@
+{
+    "assignment_customers": 42000,
+    "assignment_date": "2026-09-28",
+    "assignment_dates_are_identical": true,
+    "sample_ratio_mismatch_p_value": 0.33887923920748797,
+    "eligible_post_assignment_night_orders": 28762,
+    "excluded_assignment_date_orders": 581,
+    "free_delivery_orders_per_user": 0.7317281258887098,
+    "control_orders_per_user": 0.637450961630466,
+    "free_delivery_lift_percent": 14.789712453661158,
+    "welch_p_value": 2.2345985017425276e-10,
+    "confidence_interval_lower": 0.06515814744997363,
+    "confidence_interval_upper": 0.12339618106651405,
+    "night_repeat_rate_percent": 85.71587867975022
+}
