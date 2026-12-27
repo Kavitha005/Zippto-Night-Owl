@@ -31,6 +31,7 @@ RAW_DIR = BASE_DIR / "data" / "raw"
 ORDERS_FILE = DATA_DIR / "orders_with_unit_economics.csv"
 ASSIGNMENT_FILE = RAW_DIR / "experiment_assignment.csv"
 
+
 # --------------------------------------------------
 # LOAD DATA
 # --------------------------------------------------
@@ -298,8 +299,13 @@ st.write(
     "customers assigned to Free Delivery and Control groups."
 )
 
-# Use the full assignment list so users with zero orders are included.
-experiment_orders = filtered[filtered["is_night"] == True].copy()
+
+# Use only orders placed AFTER the experiment assignment date.
+# Assignment date: 28 September 2026.
+experiment_orders = filtered[
+    (filtered["is_night"] == True) &
+    (filtered["created_at_ist"].dt.date > pd.Timestamp("2026-09-28").date())
+].copy()
 
 group_order_counts = (
     experiment_orders.groupby("customer_id")
@@ -307,6 +313,7 @@ group_order_counts = (
     .rename("night_orders")
     .reset_index()
 )
+
 
 experiment_users = assignments[
     ["customer_id", "experiment_group"]
